@@ -1,4 +1,4 @@
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
 from homeassistant.const import UnitOfPower, UnitOfEnergy
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from .const import DOMAIN
@@ -61,6 +61,8 @@ class EdpSolarInstantPowerProducedSensor(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_icon = "mdi:solar-power"
     _attr_unique_id = "edp_solar_instant_power_produced"
+    _attr_device_class = SensorDeviceClass.POWER
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -74,6 +76,8 @@ class EdpSolarInstantPowerConsumedSensor(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_icon = "mdi:flash"
     _attr_unique_id = "edp_solar_instant_power_consumed"
+    _attr_device_class = SensorDeviceClass.POWER
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -87,6 +91,8 @@ class EdpSolarInstantPowerInjectedSensor(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_icon = "mdi:transmission-tower-export"
     _attr_unique_id = "edp_solar_instant_power_injected"
+    _attr_device_class = SensorDeviceClass.POWER
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -100,6 +106,8 @@ class EdpSolarInstantPowerFromGridSensor(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfPower.WATT
     _attr_icon = "mdi:transmission-tower"
     _attr_unique_id = "edp_solar_instant_power_from_grid"
+    _attr_device_class = SensorDeviceClass.POWER
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -151,6 +159,8 @@ class EdpSolarEnergyConsumed(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfEnergy.WATT_HOUR
     _attr_icon = "mdi:flash"
     _attr_unique_id = "edp_solar_energy_consumed"
+    _attr_device_class = SensorDeviceClass.ENERGY
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -165,6 +175,8 @@ class EdpSolarEnergyFromGrid(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfEnergy.WATT_HOUR
     _attr_icon = "mdi:transmission-tower"
     _attr_unique_id = "edp_solar_energy_from_grid"
+    _attr_device_class = SensorDeviceClass.ENERGY
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -179,6 +191,8 @@ class EdpSolarEnergyInjected(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfEnergy.WATT_HOUR
     _attr_icon = "mdi:transmission-tower-export"
     _attr_unique_id = "edp_solar_energy_injected"
+    _attr_device_class = SensorDeviceClass.ENERGY
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)
@@ -193,6 +207,8 @@ class EdpSolarEnergyProduced(EdpSolarBaseSensor):
     _attr_native_unit_of_measurement = UnitOfEnergy.WATT_HOUR
     _attr_icon = "mdi:solar-power"
     _attr_unique_id = "edp_solar_energy_produced"
+    _attr_device_class = SensorDeviceClass.ENERGY
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
     def __init__(self, api, entry_id):
         super().__init__(api, entry_id)

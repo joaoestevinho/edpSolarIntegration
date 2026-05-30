@@ -6,8 +6,6 @@
     "documentation": "https://github.com/RodrigoAzevedo/edpSolarIntegration",
     "iot_class": "cloud_push",
     "issue_tracker":"https://github.com/RodrigoAzevedo/edpSolarIntegration/issues",
-    "requirements": ["boto3>=1.28.0",
-    "warrant",
-        "AWSIoTPythonSDK>=1.4.9"],
+    "requirements": ["boto3>=1.28.0", "warrant", "AWSIoTPythonSDK>=1.4.9"],
     "version": "1.0.0"
 }
