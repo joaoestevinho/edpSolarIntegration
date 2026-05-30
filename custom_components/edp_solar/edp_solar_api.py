@@ -389,7 +389,10 @@ class EdpSolarApi:
                     #and re-subscribe to topic
                     if self.mqttRefresh == self.mqqtRefreshPeriod:
                         _LOGGER.debug("Disconnecting MQTT")
-                        await self.hass.async_add_executor_job(self._mqtt_client.disconnect)
+                        try:
+                            await self.hass.async_add_executor_job(self._mqtt_client.disconnect)
+                        except:
+                            pass
                         _LOGGER.debug("Reconnecting MQTT")
                         await self.hass.async_add_executor_job(self._setup_mqtt)
                         await self.hass.async_add_executor_job(self.subscribeToTopics)
@@ -406,23 +409,10 @@ class EdpSolarApi:
                         _LOGGER.debug("Republishing message request MQTT")
                         self._mqtt_client.publish(topic, json.dumps(activate_msg), 1)
                     self.mqttRefresh += 1
-                except:
-                    _LOGGER.critical("Error detected, disconnecting & reconnecting MQTT")
-                    await self.hass.async_add_executor_job(self._mqtt_client.disconnect)
-                    await self.hass.async_add_executor_job(self._setup_mqtt)
-                    await self.hass.async_add_executor_job(self.subscribeToTopics)
-                    self.mqttRefresh = 0
-                    # Activate real-time data for all devices
-                    for device in self.available_devices.values():
-                        activate_msg = {
-                            "id": str(uuid.uuid4()),
-                            "operationType": "realtime",
-                            "messageType": "request",
-                            "data": {"timeout": 60}
-                        }
-                        topic = f'{device["type"]}/{device["deviceLocalId"]}/toDev/realtime'
-                        _LOGGER.debug("Republishing message request MQTT")
-                        self._mqtt_client.publish(topic, json.dumps(activate_msg), 1)
+                except Exception as e:
+                    _LOGGER.critical("Error detected in periodic_task: %s", e)
+                    _LOGGER.warning("Force disconnecting & reconnecting MQTT on next update")
+                    self.mqttRefresh = self.mqqtRefreshPeriod
                 await asyncio.sleep(60)
 
     async def async_authenticate_and_subscribe(self):
@@ -434,15 +424,18 @@ class EdpSolarApi:
         self.hass.loop.create_task(self.periodic_task())
 
     async def _authenticate_and_subscribe(self):
-        await self.async_authenticate_and_subscribe()
-
-        self.subscribeToTopics()
-        # Activate real-time data for all devices
-        #self.hass.loop.create_task(self.periodic_task())
-        
-        # Keep MQTT running
-        #while not self._stop_event.is_set():
-        #    await asyncio.sleep(1)
+        try:
+            await self.async_authenticate_and_subscribe()
+    
+            self.subscribeToTopics()
+            # Activate real-time data for all devices
+            #self.hass.loop.create_task(self.periodic_task())
+            
+            # Keep MQTT running
+            #while not self._stop_event.is_set():
+            #    await asyncio.sleep(1)
+        except Exception as ex:
+            _LOGGER.error("EDP Solar API error: %s", ex, exc_info=True)
 
     def get_values(self):
         """Thread-safe retrieval of all sensor values."""
